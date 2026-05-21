@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@radix-ui/themes/styles.css";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
