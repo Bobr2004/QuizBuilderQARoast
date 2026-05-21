@@ -46,3 +46,47 @@ Prisma is configured for PostgreSQL. Use Supabase connection strings in `backend
 npm run prisma:generate
 npm run prisma:migrate
 ```
+
+## API
+
+The backend runs on `http://localhost:4000` by default.
+
+| Method | Route          | Description                                      |
+| ------ | -------------- | ------------------------------------------------ |
+| GET    | `/health`      | API health check                                 |
+| POST   | `/quizzes`     | Create a quiz with questions and answer options  |
+| GET    | `/quizzes`     | List quizzes with title and question count       |
+| GET    | `/quizzes/:id` | Get full quiz details with questions and options |
+| DELETE | `/quizzes/:id` | Delete a quiz                                    |
+
+### Create Quiz Example
+
+```bash
+curl -X POST http://localhost:4000/quizzes \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Sample quiz",
+    "questions": [
+      {
+        "type": "BOOLEAN",
+        "prompt": "Is TypeScript typed?",
+        "correctBoolean": true
+      },
+      {
+        "type": "INPUT",
+        "prompt": "What runtime is the backend using?",
+        "answerText": "Node.js"
+      },
+      {
+        "type": "CHECKBOX",
+        "prompt": "Which are part of this stack?",
+        "options": [
+          { "text": "React", "isCorrect": true },
+          { "text": "Express", "isCorrect": true },
+          { "text": "PostgreSQL", "isCorrect": true },
+          { "text": "jQuery", "isCorrect": false }
+        ]
+      }
+    ]
+  }'
+```
