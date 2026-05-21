@@ -43,13 +43,16 @@ export default function QuizzesPage() {
         const data = await fetchQuizzes();
         if (!cancelled) setQuizzes(data);
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load quizzes");
+        if (!cancelled)
+          setError(e instanceof Error ? e.message : "Failed to load quizzes");
       } finally {
         if (!cancelled) setLoading(false);
       }
     };
     run();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleDelete = async () => {
@@ -67,10 +70,19 @@ export default function QuizzesPage() {
   };
 
   return (
-    <Flex direction="column" gap="6" p="6" className="mx-auto w-full max-w-[800px] pb-32 pt-10">
+    <Flex
+      direction="column"
+      gap="6"
+      p="6"
+      className="mx-auto w-full max-w-[800px] pb-32 pt-10"
+    >
       <Flex justify="between" align="center">
         <Flex direction="column" gap="1">
-          <Text size="2" weight="medium" className="uppercase tracking-wide text-teal-300/80">
+          <Text
+            size="2"
+            weight="medium"
+            className="uppercase tracking-wide text-teal-300/80"
+          >
             Dashboard
           </Text>
           <Heading size="8">Quizzes</Heading>
@@ -86,7 +98,9 @@ export default function QuizzesPage() {
       {error && (
         <Flex direction="column" gap="2" align="center" p="4">
           <Text color="red">{error}</Text>
-          <Button variant="soft" onClick={load}>Retry</Button>
+          <Button variant="soft" onClick={load}>
+            Retry
+          </Button>
         </Flex>
       )}
 
@@ -121,7 +135,8 @@ export default function QuizzesPage() {
                     {quiz.title}
                   </Heading>
                   <Text size="2" color="gray">
-                    {quiz.questionCount} {quiz.questionCount === 1 ? "question" : "questions"}
+                    {quiz.questionCount}{" "}
+                    {quiz.questionCount === 1 ? "question" : "questions"}
                   </Text>
                 </Flex>
                 <Flex justify="between">
@@ -137,7 +152,12 @@ export default function QuizzesPage() {
                     }}
                   >
                     <AlertDialog.Trigger>
-                      <Button variant="solid" color="red" size="2" onClick={() => setDeleteTarget(quiz.id)}>
+                      <Button
+                        variant="soft"
+                        color="red"
+                        size="2"
+                        onClick={() => setDeleteTarget(quiz.id)}
+                      >
                         <Trash2 size={16} />
                         Delete
                       </Button>
@@ -145,7 +165,8 @@ export default function QuizzesPage() {
                     <AlertDialog.Content maxWidth="400px">
                       <AlertDialog.Title>Delete Quiz</AlertDialog.Title>
                       <AlertDialog.Description size="2">
-                        Are you sure you want to delete &ldquo;{quiz.title}&rdquo;? This action cannot be undone.
+                        Are you sure you want to delete &ldquo;{quiz.title}
+                        &rdquo;? This action cannot be undone.
                       </AlertDialog.Description>
                       <Flex gap="3" mt="4" justify="end">
                         <AlertDialog.Cancel>

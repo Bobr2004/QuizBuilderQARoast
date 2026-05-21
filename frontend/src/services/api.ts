@@ -61,7 +61,11 @@ type CreateCheckboxQuestion = {
 
 export type CreateQuizInput = {
   title: string;
-  questions: (CreateBooleanQuestion | CreateInputQuestion | CreateCheckboxQuestion)[];
+  questions: (
+    | CreateBooleanQuestion
+    | CreateInputQuestion
+    | CreateCheckboxQuestion
+  )[];
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

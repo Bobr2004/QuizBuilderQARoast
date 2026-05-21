@@ -31,13 +31,16 @@ export default function QuizDetailPage() {
         const data = await fetchQuiz(id);
         if (!cancelled) setQuiz(data);
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load quiz");
+        if (!cancelled)
+          setError(e instanceof Error ? e.message : "Failed to load quiz");
       } finally {
         if (!cancelled) setLoading(false);
       }
     };
     run();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   if (loading) {
@@ -60,9 +63,19 @@ export default function QuizDetailPage() {
   }
 
   return (
-    <Flex direction="column" gap="6" p="6" className="mx-auto w-full max-w-[800px] pb-32 pt-10">
+    <Flex
+      direction="column"
+      gap="6"
+      p="6"
+      className="mx-auto w-full max-w-[800px] pb-32 pt-10"
+    >
       <Flex direction="column" gap="1">
-        <Button variant="ghost" size="1" onClick={() => router.push("/quizzes")} className="self-start">
+        <Button
+          variant="ghost"
+          size="1"
+          onClick={() => router.push("/quizzes")}
+          className="self-start"
+        >
           <ArrowLeft size={16} />
           Back to Quizzes
         </Button>
@@ -70,7 +83,8 @@ export default function QuizDetailPage() {
           {quiz.title}
         </Heading>
         <Text size="2" color="gray">
-          {quiz.questions.length} {quiz.questions.length === 1 ? "question" : "questions"}
+          {quiz.questions.length}{" "}
+          {quiz.questions.length === 1 ? "question" : "questions"}
         </Text>
       </Flex>
 
@@ -84,11 +98,7 @@ export default function QuizDetailPage() {
                 <Text weight="bold" size="2">
                   Q{idx + 1}
                 </Text>
-                <Badge
-                  color="teal"
-                  variant="soft"
-                  size="1"
-                >
+                <Badge color="teal" variant="soft" size="1">
                   {question.type === "BOOLEAN"
                     ? "True / False"
                     : question.type === "INPUT"
@@ -106,7 +116,11 @@ export default function QuizDetailPage() {
                   <Text size="2" weight="medium">
                     Correct answer:
                   </Text>
-                  <Badge color={question.correctBoolean ? "green" : "red"} variant="solid" size="1">
+                  <Badge
+                    color={question.correctBoolean ? "green" : "red"}
+                    variant="solid"
+                    size="1"
+                  >
                     {question.correctBoolean ? "True" : "False"}
                   </Badge>
                 </Flex>
@@ -134,7 +148,10 @@ export default function QuizDetailPage() {
                         ) : (
                           <X size={16} className="text-red-400" />
                         )}
-                        <Text size="2" color={option.isCorrect ? undefined : "gray"}>
+                        <Text
+                          size="2"
+                          color={option.isCorrect ? undefined : "gray"}
+                        >
                           {option.text}
                         </Text>
                       </Flex>
